@@ -151,7 +151,7 @@ fps = 60
 --update :: ViewPort -> Float -> Tetris -> Tetris
 --update _ seconds = deleteRow . move seconds
 update :: Float -> Tetris -> Tetris
-update seconds = deleteRow . move seconds
+update seconds game = if or [ y >= 20 | (_, y) <- droppedPositions game ] then game else (deleteRow . move seconds) game   --game over when the stack reaches the top
 ----------------------------------------------------------------------------
 handleKeys :: Event -> Tetris -> Tetris
 handleKeys (EventKey (Char 'a') Down _ _) game = game { cooldown = if cooldown game == cooldownTime then 0 else cooldown game,
