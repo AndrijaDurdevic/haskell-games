@@ -173,7 +173,12 @@ handleKeys (EventKey (Char 's') Down _ _) game = game { fallingPositions =
                                                              then [(x', y' - 1) | (x', y') <- fallingPositions game]
                                                            else fallingPositions game }
 
-handleKeys (EventKey (Char 'w') Down _ _) game = game { fallingPositions = spinLeft (fallingPositions game) }
+handleKeys (EventKey (Char 'w') Down _ _) game = game { fallingPositions =
+                                                           if leftmost (spinLeft (fallingPositions game)) >= 0 && rightmost (spinLeft (fallingPositions game)) <= 9
+                                                                       && lowest (spinLeft (fallingPositions game)) >= 0
+                                                                       && null [ p | p <- spinLeft (fallingPositions game), p `elem` droppedPositions game ]
+                                                             then spinLeft (fallingPositions game)
+                                                           else fallingPositions game }
 
 handleKeys _ game = game
 
