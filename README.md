@@ -67,8 +67,7 @@ Tetris:
   without a message.
 - `A` and `D` only react during the second half of each fall step, and `A` has a short cooldown, so some
   key presses are ignored.
-- Some pieces spawn partly above the visible grid, and before the first piece there is a short pause
-  while an invisible placeholder piece falls.
+- Some pieces spawn partly above the visible grid.
 
 Minesweeper:
 - The mouse-to-cell conversion (`screenToGrid`) is tuned to the 15 × 10 grid and breaks if the grid

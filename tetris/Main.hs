@@ -80,7 +80,7 @@ data Tetris = Game {
 
 initialState :: StdGen -> Tetris
 initialState gen = Game {
-  fallingPositions = [(19,2)],   --for some reason works well
+  fallingPositions = randomShape gen possibleShapes,
   droppedPositions = [],
   frameCounter = 1,
   generator = gen,
