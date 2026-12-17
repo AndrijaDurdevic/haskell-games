@@ -239,6 +239,7 @@ addNumbersToField field =
 -- Event handling
 handleKeys :: Event -> Minesweeper -> Minesweeper
 handleKeys (EventKey key Up _ mousePos) game = 
+    if not (inBounds (screenToGrid mousePos)) then game else
     case key of
         MouseButton LeftButton -> game { selectedCell = Just (screenToGrid mousePos) }
         MouseButton RightButton -> game { flaggedCell = Just (screenToGrid mousePos) }
